@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Balbes Calc</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<div class="calc-container">
+    <div class="header">🗿 BALBES CALC</div>
+
+    {% if error %}
+        <script>alert("{{ error }}");</script>
+    {% endif %}
+
+    <form method="POST" action="/" class="main-grid">
+        
+        <button type="submit" name="op" value="add" class="op-btn plus" style="background: none; border: none; padding: 0; cursor: pointer; font: inherit;">
+            <span class="sign">+</span>
+            <img src="{{ url_for('static', filename='3.png') }}" class="idle-img">
+            <img src="{{ url_for('static', filename='8.png') }}" class="hover-img">
+        </button>
+
+        <div class="fractions-area">
+            <div class="fraction-box">
+                <input type="number" name="n1" value="{{ n1 }}" class="stone-input">
+                <div class="line"></div>
+                <input type="number" name="d1" value="{{ d1 }}" class="stone-input">
+            </div>
+            
+            <div id="current-op" class="operator-display">{{ sym }}</div>
+            
+            <div class="fraction-box">
+                <input type="number" name="n2" value="{{ n2 }}" class="stone-input">
+                <div class="line"></div>
+                <input type="number" name="d2" value="{{ d2 }}" class="stone-input">
+            </div>
+            
+            <div class="operator-display">=</div>
+            
+            <div class="fraction-box">
+                <div id="resNum" class="stone-input result">{{ resNum }}</div>
+                <div class="line"></div>
+                <div id="resDen" class="stone-input result">{{ resDen }}</div>
+            </div>
+        </div>
+
+        <button type="submit" name="op" value="mul" class="op-btn mul" style="background: none; border: none; padding: 0; cursor: pointer; font: inherit;">
+            <span class="sign">×</span>
+            <img src="{{ url_for('static', filename='4.png') }}" class="idle-img">
+            <img src="{{ url_for('static', filename='7.png') }}" class="hover-img">
+        </button>
+
+        <button type="submit" name="op" value="sub" class="op-btn sub" style="background: none; border: none; padding: 0; cursor: pointer; font: inherit;">
+            <span class="sign">−</span>
+            <img src="{{ url_for('static', filename='1.png') }}" class="idle-img">
+            <img src="{{ url_for('static', filename='5.png') }}" class="hover-img">
+        </button>
+
+        <button type="submit" name="op" value="div" class="op-btn div" style="background: none; border: none; padding: 0; cursor: pointer; font: inherit;">
+            <span class="sign">÷</span>
+            <img src="{{ url_for('static', filename='2.png') }}" class="idle-img">
+            <img src="{{ url_for('static', filename='6.png') }}" class="hover-img">
+        </button>
+    </form>
+
+    <div class="footer-text">Приятного вам использования!</div>
+</div>
+
+</body>
+</html>
